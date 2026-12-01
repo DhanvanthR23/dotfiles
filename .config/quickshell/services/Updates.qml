@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 pragma Singleton
+import "../config"
 
 Singleton {
     id: root
@@ -12,6 +13,7 @@ Singleton {
     readonly property bool checking: checker.running
     readonly property string level: count >= 50 ? "critical" : count >= 25 ? "warning" : count > 0 ? "normal" : "updated"
     readonly property int urgency: level === "critical" ? 2 : level === "warning" ? 1 : 0
+    readonly property color tint: level === "critical" ? Theme.error : level === "warning" ? Theme.warn : Theme.accent
 
     function check(force) {
         if (checker.running)

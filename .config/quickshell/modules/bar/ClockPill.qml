@@ -8,7 +8,7 @@ Pill {
 
     readonly property bool toast: Notifs.toastVisible
     property real expand: 0 // 0..1, driven by the calendar popup
-    readonly property real idleWidth: clockLabel.implicitWidth + Theme.padding * 2
+    readonly property real idleWidth: Math.ceil((Math.max(sample.width, clockLabel.implicitWidth) + Theme.padding * 2) / 2) * 2
     property real launcherExpand: 0 // 0..1, driven by the launcher popup
     readonly property real baseWidth: toast ? Theme.toastWidth : idleWidth + (Theme.toastWidth - idleWidth) * expand
     property real sessionExpand: 0 // 0..1, driven by the session popup
@@ -16,7 +16,10 @@ Pill {
 
     implicitWidth: preSessionWidth + (Theme.sessionWidth - preSessionWidth) * sessionExpand
     implicitHeight: toast ? Theme.toastHeight : Theme.pillHeight
-    border.color: toast && Notifs.toastCritical ? Theme.error : Theme.border
+    readonly property bool hasUpdates: Updates.count > 0 && !toast
+
+    border.width: hasUpdates ? 2 : 1
+    border.color: toast && Notifs.toastCritical ? Theme.error : hasUpdates ? Updates.tint : Theme.border
     clip: true
 
     // normal state: the clock
@@ -37,6 +40,14 @@ Pill {
 
         }
 
+    }
+
+    TextMetrics {
+        id: sample
+
+        font.family: Theme.fontFamily
+        font.pixelSize: Theme.fontSize
+        text: "00:00"
     }
 
     // toast state
@@ -132,17 +143,6 @@ Pill {
 
     }
 
-    // update badge, hidden while a toast is showing
-    UpdateDot {
-        visible: Updates.count > 0 && !root.toast
-
-        anchors {
-            top: parent.top
-            right: parent.right
-            topMargin: 1
-            rightMargin: 1
-        }
-    }
 
     // click anywhere on a toast to dismiss it
     TapHandler {
@@ -174,6 +174,12 @@ Pill {
             duration: Theme.animFast
         }
 
+    }
+
+    Behavior on border.width {
+        NumberAnimation {
+            duration: Theme.animFast
+        }
     }
 
 }

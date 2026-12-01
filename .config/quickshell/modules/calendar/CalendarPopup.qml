@@ -142,8 +142,8 @@ PopupWindow {
         height: Theme.pillHeight + root.contentHeight * root.progress
         radius: Math.min(height / 2, Theme.radius)
         color: Theme.surface
-        border.width: 1
-        border.color: Theme.border
+        border.width: Updates.count > 0 ? 2 : 1
+        border.color: Updates.count > 0 ? Updates.tint : Theme.border
         clip: true
 
         // clock text, same spot as in the pill so the handoff is seamless
@@ -539,16 +539,6 @@ PopupWindow {
 
             }
 
-        }
-        // update dot, same spot as on the pill so the handoff is invisible
-
-        UpdateDot {
-            anchors {
-                top: parent.top
-                right: parent.right
-                topMargin: 1
-                rightMargin: 1
-            }
         }
 
         Item {

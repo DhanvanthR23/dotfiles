@@ -155,8 +155,9 @@ cat <<'EOF'
 Done. Still manual:
   - Install the Google Sans Flex font from fonts.google.com
   - Edit the machine-specific values (see "Machine-specific values" in the README):
-      niri config.kdl outputs + intel_backlight, quickshell config/Settings.qml
-      latitude/longitude
+      niri config.kdl outputs (check names with `niri msg outputs`),
+      quickshell config/Settings.qml latitude/longitude
+      (the backlight device is autodetected)
   - Put wallpapers in ~/Pictures/wallpapers/<theme slug>/ (rose-pine-moon uses
     rose-pine/), then run:  ~/.config/niri/scripts/set-theme.fish kanagawa
   - Make sure no other notification daemon runs (pgrep -x mako; pgrep -x dunst):

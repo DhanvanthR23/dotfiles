@@ -1,6 +1,8 @@
 [Unit]
 Description=Sync Documents to /mnt/storage
 After=local-fs.target
+# Skip quietly on machines without a /mnt/storage drive instead of failing.
+ConditionPathIsDirectory=/mnt/storage
 
 [Service]
 ExecStart=%h/.config/niri/scripts/sync-documents.sh

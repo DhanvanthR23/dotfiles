@@ -70,8 +70,8 @@ Mod+Shift+U { spawn "qs" "ipc" "call" "updates" "run"; }
 XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+; qs ipc call osd volume"; }
 XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; qs ipc call osd volume"; }
 XF86AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; qs ipc call osd volume"; }
-XF86MonBrightnessUp allow-when-locked=true { spawn-sh "brightnessctl -q -d intel_backlight set 5%+; qs ipc call osd brightness"; }
-XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl -q -d intel_backlight set 5%-; qs ipc call osd brightness"; }
+XF86MonBrightnessUp allow-when-locked=true { spawn-sh "brightnessctl -q -d \"$($HOME/.config/niri/scripts/backlight-device.sh)\" set 5%+; qs ipc call osd brightness"; }
+XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl -q -d \"$($HOME/.config/niri/scripts/backlight-device.sh)\" set 5%-; qs ipc call osd brightness"; }
 Caps_Lock allow-when-locked=true { spawn-sh "qs ipc call osd caps"; }
 Num_Lock allow-when-locked=true { spawn-sh "qs ipc call osd num"; }
 ```

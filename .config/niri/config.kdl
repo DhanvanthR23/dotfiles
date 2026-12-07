@@ -12,21 +12,30 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 debug {
     honor-xdg-activation-with-invalid-serial
+    // Hybrid AMD+NVIDIA laptop: if niri renders on the NVIDIA GPU, pin it to the
+    // AMD iGPU instead (find the node with `ls -l /dev/dri/by-path`):
+    // render-drm-device "/dev/dri/renderD128"
 }
 
 // ============================================================================
 // OUTPUTS
 // ============================================================================
 
+// Check real connector names with `niri msg outputs`. On hybrid AMD+NVIDIA
+// laptops the HDMI port is often wired to the dGPU, so it may not be HDMI-A-1.
 output "HDMI-A-1" {
     mode "1920x1080@60.000"
+    // The AOC 24B1W's EDID only lists 60 Hz at 1080p (range 50-76 Hz). To use
+    // 75 Hz on Linux, swap in a custom mode (needs a recent niri):
+    // mode custom=true "1920x1080@75.000"
     scale 1
     focus-at-startup
     position x=-1920 y=50
 }
 
 output "eDP-1" {
-    mode "1920x1080@60.004"
+    // 1920x1200 panel, up to 165 Hz. No refresh given = niri picks the highest.
+    mode "1920x1200"
     scale 1.0
     position x=0 y=0
 }
@@ -258,8 +267,8 @@ binds {
     XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Increase Volume" { spawn-sh "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+; qs ipc call osd volume"; }
     XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Decrease Volume" { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; qs ipc call osd volume"; }
     XF86AudioMute allow-when-locked=true hotkey-overlay-title="Mute Volume" { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; qs ipc call osd volume"; }
-    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Increase Brightness" { spawn-sh "brightnessctl -q -d intel_backlight set 5%+; qs ipc call osd brightness"; }
-    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Decrease Brightness" { spawn-sh "brightnessctl -q -d intel_backlight set 5%-; qs ipc call osd brightness"; }
+    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Increase Brightness" { spawn-sh "brightnessctl -q -d \"$($HOME/.config/niri/scripts/backlight-device.sh)\" set 5%+; qs ipc call osd brightness"; }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Decrease Brightness" { spawn-sh "brightnessctl -q -d \"$($HOME/.config/niri/scripts/backlight-device.sh)\" set 5%-; qs ipc call osd brightness"; }
 
     Caps_Lock allow-when-locked=true { spawn-sh "qs ipc call osd caps"; }
     Num_Lock allow-when-locked=true { spawn-sh "qs ipc call osd num"; }

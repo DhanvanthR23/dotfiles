@@ -99,7 +99,7 @@ These are hardcoded for this laptop + monitor and need editing elsewhere:
 | What                               | Where                                                  |
 | ---------------------------------- | ------------------------------------------------------ |
 | Output names, modes, positions     | `.config/niri/config.kdl` (`HDMI-A-1`, `eDP-1`)        |
-| Backlight device (`intel_backlight`) | `config.kdl` brightness binds, `services/Brightness.qml` |
+| Backlight device                   | autodetected by `.config/niri/scripts/backlight-device.sh` |
 | Latitude / longitude (night light + weather) | `.config/quickshell/config/Settings.qml`     |
 | Idle timeouts, terminal            | `.config/quickshell/config/Settings.qml`               |
 

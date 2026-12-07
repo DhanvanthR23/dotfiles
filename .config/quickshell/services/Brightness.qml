@@ -63,7 +63,7 @@ Singleton {
     }
 
     function refreshInternal() {
-        if (internalName === "" || writing)
+        if (internalName === "" || panel === "" || writing)
             return ;
 
         rawFile.reload();
@@ -169,14 +169,14 @@ Singleton {
     FileView {
         id: rawFile
 
-        path: "/sys/class/backlight/" + root.panel + "/brightness"
+        path: root.panel ? "/sys/class/backlight/" + root.panel + "/brightness" : ""
         blockLoading: true
     }
 
     FileView {
         id: maxFile
 
-        path: "/sys/class/backlight/" + root.panel + "/max_brightness"
+        path: root.panel ? "/sys/class/backlight/" + root.panel + "/max_brightness" : ""
         blockLoading: true
     }
 

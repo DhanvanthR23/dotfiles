@@ -34,8 +34,8 @@ output "HDMI-A-1" {
 }
 
 output "eDP-1" {
-    // 1920x1200 panel, up to 165 Hz. No refresh given = niri picks the highest.
-    mode "1920x1200"
+    // No mode set: niri uses the panel's preferred mode, so this works on any laptop.
+    // To pin one (e.g. a 1920x1200 165 Hz panel), add:  mode "1920x1200@165.000"
     scale 1.0
     position x=0 y=0
 }

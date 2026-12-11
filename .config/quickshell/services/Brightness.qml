@@ -6,7 +6,8 @@ pragma Singleton
 Singleton {
     id: root
 
-    readonly property string panel: "intel_backlight"
+    // sysfs backlight name, found at startup by niri/scripts/backlight-device.sh
+    property string panel: ""
     // --- which monitor the slider controls ---
     property string selected: ""
     readonly property var names: Quickshell.screens.map((s) => {
@@ -62,7 +63,7 @@ Singleton {
     }
 
     function refreshInternal() {
-        if (internalName === "" || writing)
+        if (internalName === "" || panel === "" || writing)
             return ;
 
         rawFile.reload();
@@ -133,8 +134,28 @@ Singleton {
     }
 
     onNamesChanged: detectTimer.restart()
-    Component.onCompleted: runDetect()
+    Component.onCompleted: {
+        panelDetector.running = true;
+        runDetect();
+    }
     onCurrentChanged: refresh()
+    onPanelChanged: refreshInternal()
+
+    Process {
+        id: panelDetector
+
+        command: [Quickshell.env("HOME") + "/.config/niri/scripts/backlight-device.sh"]
+
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const name = this.text.trim();
+                if (name !== "")
+                    root.panel = name;
+
+            }
+        }
+
+    }
 
     Timer {
         interval: 1000
@@ -148,14 +169,14 @@ Singleton {
     FileView {
         id: rawFile
 
-        path: "/sys/class/backlight/" + root.panel + "/brightness"
+        path: root.panel ? "/sys/class/backlight/" + root.panel + "/brightness" : ""
         blockLoading: true
     }
 
     FileView {
         id: maxFile
 
-        path: "/sys/class/backlight/" + root.panel + "/max_brightness"
+        path: root.panel ? "/sys/class/backlight/" + root.panel + "/max_brightness" : ""
         blockLoading: true
     }
 

@@ -23,3 +23,7 @@
 .config/systemd/user/*.requires/
 
 .config/fish/fish_variables
+
+# absolute symlinks into /usr/share, created by install.sh (stow 2.4 rejects them)
+.config/gtk-4.0/assets
+.config/gtk-4.0/gtk-dark.css

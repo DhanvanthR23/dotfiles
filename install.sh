@@ -37,6 +37,7 @@ OPTIONAL=(
   sshfs          # KDE Connect "browse phone filesystem"
   neovim         # $EDITOR in config.fish
   bibata-cursor-theme # cursor set in niri + GTK settings
+  whitesur-icon-theme # icon theme set in GTK settings + qt5ct
   hyprpicker btop localsend scrcpy android-tools # apps bound in config.kdl / fish `scr`
 )
 
@@ -58,11 +59,14 @@ done
 # ── stow ────────────────────────────────────────────────────────────────────
 # Real dirs must exist first, else stow folds them into one symlink to the repo
 # and `systemctl --user enable` then writes *.wants/ symlinks inside the repo.
-mkdir -p ~/.config/systemd/user ~/.local/share/dbus-1/services
+mkdir -p ~/.config/systemd/user ~/.local/share/dbus-1/services ~/.config/gtk-4.0
 
 echo "==> Checking for stow conflicts..."
 conflicts=$(stow -n . --target="$HOME" 2>&1 |
-  sed -n 's/.*existing target is not owned by stow: //p;s/.*existing target is neither a link nor a directory: //p' |
+  sed -n \
+    -e 's/.*existing target is not owned by stow: //p' \
+    -e 's/.*existing target is neither a link nor a directory: //p' \
+    -e 's/.* over existing target \(.*\) since .*/\1/p' |
   sort -u || true)
 
 if [ -n "$conflicts" ]; then
@@ -79,6 +83,18 @@ fi
 
 echo "==> Stowing dotfiles..."
 stow -R . --target="$HOME"
+
+# Stow >= 2.4 refuses absolute symlinks in the package, so these live outside
+# the repo and get linked straight from the adw-gtk3 theme here.
+echo "==> Linking GTK4 theme assets..."
+gtk4_src=/usr/share/themes/adw-gtk3-dark/gtk-4.0
+for f in assets gtk-dark.css; do
+  if [ -e "$gtk4_src/$f" ]; then
+    ln -sfn "$gtk4_src/$f" ~/.config/gtk-4.0/"$f"
+  else
+    warn "$gtk4_src/$f missing (adw-gtk-theme not installed?)"
+  fi
+done
 
 # colors.conf is gitignored (it changes on every theme switch), so a fresh clone
 # has none and generate-colors.sh would abort. Seed it from the default theme.
@@ -145,9 +161,10 @@ echo "==> Generating colors..."
 echo "==> Applying GTK settings..."
 gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-gsettings set org.gnome.desktop.interface font-name 'Google Sans Flex 10'
+gsettings set org.gnome.desktop.interface font-name 'Google Sans Flex 11'
 gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font 11'
 gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Classic'
+gsettings set org.gnome.desktop.interface icon-theme 'WhiteSur-dark'
 
 # ── what is left to do by hand ──────────────────────────────────────────────
 cat <<'EOF'

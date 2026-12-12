@@ -2,3 +2,6 @@ README.*
 install.sh
 .gitignore
 .git
+.gitmodules
+^/pkg
+.stow-local-ignore

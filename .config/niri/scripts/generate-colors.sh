@@ -374,9 +374,7 @@ cat >"${HOME}/.config/starship.toml" <<EOF
 "\$schema" = 'https://starship.rs/config-schema.json'
 
 format = """\\
-[](fg:#${COLOR_BG})\\
-\$os\\
-[](bg:#${COLOR_SURFACE} fg:#${COLOR_BG})\\
+[](fg:#${COLOR_SURFACE})\\
 \$directory\\
 \$git_branch\\
 \$git_status\\
@@ -391,7 +389,7 @@ format = """\\
 
 [os]
 format = "[ \$symbol ](bg:#${COLOR_BG} fg:#${COLOR_PINE})"
-disabled = false
+disabled = true
 
 [os.symbols]
 Linux = ""
